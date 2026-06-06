@@ -1,0 +1,131 @@
+rules:
+  - name: "LOW_SPEED"
+    priority: 100
+    conditions:
+      airspeed_lt: 55
+      altitude_gt: 120
+      distance_gt: 0.5
+      on_ground: false
+    action:
+      phase: "LOW_SPEED"
+      target_altitude: 300
+      target_airspeed: 80
+      target_sink_rate: -120
+      target_pitch: 1.0
+      brake: 0.0
+      reason: "Too slow - recover speed"
+
+  - name: "STOPPING"
+    priority: 98
+    conditions:
+      on_ground: true
+      airspeed_lte: 8
+    action:
+      phase: "STOPPING"
+      target_altitude: 0
+      target_airspeed: 0
+      target_sink_rate: 0
+      target_pitch: 3.0
+      brake: 0.0
+      reason: "Stopping - final stop"
+
+  - name: "SLOW_ROLLOUT"
+    priority: 97
+    conditions:
+      on_ground: true
+      airspeed_lte: 22
+    action:
+      phase: "SLOW_ROLLOUT"
+      target_altitude: 0
+      target_airspeed: 6
+      target_sink_rate: 0
+      target_pitch: 3.2
+      brake: 0.0
+      reason: "Slow rollout - continue braking"
+
+  - name: "ROLLOUT"
+    priority: 95
+    conditions:
+      on_ground: true
+    action:
+      phase: "ROLLOUT"
+      target_altitude: 0
+      target_airspeed: 18
+      target_sink_rate: 0
+      target_pitch: 3.5
+      brake: 0.0
+      reason: "Rollout - braking on runway"
+
+  - name: "TOUCHDOWN"
+    priority: 90
+    conditions:
+      altitude_lte: 8
+      distance_lte: 0.10
+      on_ground: false
+    action:
+      phase: "TOUCHDOWN"
+      target_altitude: 0
+      target_airspeed: 40
+      target_sink_rate: -95
+      target_pitch: 2.2
+      brake: 0.0
+      reason: "Touchdown - settle onto runway"
+
+  - name: "SETTLE"
+    priority: 80
+    conditions:
+      altitude_lte: 24
+      distance_lte: 0.13
+      on_ground: false
+    action:
+      phase: "SETTLE"
+      target_altitude: 0
+      target_airspeed: 48
+      target_sink_rate: -160
+      target_pitch: 1.5
+      brake: 0.0
+      reason: "Settle - continue descending before touchdown"
+
+  - name: "FLARE"
+    priority: 70
+    conditions:
+      altitude_lte: 50
+      distance_lte: 0.17
+      on_ground: false
+    action:
+      phase: "FLARE"
+      target_altitude: 0
+      target_airspeed: 58
+      target_sink_rate: -240
+      target_pitch: 1.3
+      brake: 0.0
+      reason: "Flare - reduce sink rate"
+
+  - name: "PRE_FLARE"
+    priority: 60
+    conditions:
+      altitude_lte: 95
+      distance_lte: 0.30
+      on_ground: false
+    action:
+      phase: "PRE_FLARE"
+      target_altitude: 0
+      target_airspeed: 68
+      target_sink_rate: -350
+      target_pitch: 0.1
+      brake: 0.0
+      reason: "Pre-flare - stabilize descent"
+
+  - name: "FINAL"
+    priority: 50
+    conditions:
+      distance_lte: 3.0
+      on_ground: false
+    action:
+      phase: "FINAL"
+      target_altitude: 0
+      target_airspeed: 75
+      target_sink_rate: -370
+      target_pitch: -1.0
+      brake: 0.0
+      reason: "Final approach - stable descent"
